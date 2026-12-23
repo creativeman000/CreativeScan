@@ -1,0 +1,62 @@
+name: creative_scan
+description: >-
+  Creative Scan — an offline-first, privacy-first cross-platform document
+  scanner with client-side AES-256-GCM E2EE encrypted backups.
+publish_to: 'none'
+version: 4.0.0+6
+
+environment:
+  sdk: ^3.9.0
+  flutter: '>=3.35.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management & dependency injection (MIT)
+  flutter_riverpod: ^3.5.0
+  # Declarative routing with stateful bottom navigation shell (BSD-3-Clause)
+  go_router: ^18.2.1
+
+  # Offline-first reactive SQLite database (MIT)
+  # sqlite3_flutter_libs is intentionally omitted (deprecated on sqlite3 3.x;
+  # native SQLite bundling uses Dart/Flutter build hooks).
+  drift: ^2.35.4
+  drift_flutter: ^0.3.0
+
+  # App-private storage, unique IDs, formatting (BSD-3-Clause / MIT)
+  path_provider: ^2.1.5
+  uuid: ^4.7.0
+  intl: ^0.20.2
+
+  # End-to-End Encryption & hardware-backed Keystore/Keychain wrapping
+  cryptography: ^2.9.0            # Apache-2.0 — AES-256-GCM, HKDF, CSPRNG
+  flutter_secure_storage: ^10.3.1 # BSD-3-Clause — Android Keystore / iOS Keychain
+  local_auth: ^3.0.4              # BSD-3-Clause — Biometric / device passcode app lock
+
+  # On-device camera, gallery, and PDF/file import
+  camera: ^0.12.1                 # BSD-3-Clause
+  image_picker: ^1.2.4            # BSD-3-Clause / Apache-2.0
+  file_picker: ^13.5.0            # MIT
+
+  # On-device image processing, PDF, archives, and native share
+  image: ^4.5.4                   # MIT — Pure-Dart filters, crop, rotate, edge hints
+  pdf: ^3.11.3                    # Apache-2.0 — Offline PDF generation
+  archive: ^4.0.0                 # MIT — ZIP & OOXML (DOCX/XLSX/PPTX) packaging
+  share_plus: ^13.3.1             # BSD-3-Clause — Native share sheet
+
+  # On-device OCR (Latin + Devanagari for English, Hindi, Marathi)
+  google_mlkit_text_recognition: ^1.0.3 # MIT
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0           # BSD-3-Clause
+  drift_dev: ^2.35.3              # MIT
+  build_runner: ^2.17.2           # BSD-3-Clause
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/
+    - assets/images/
